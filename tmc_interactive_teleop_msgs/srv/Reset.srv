@@ -1,0 +1,3 @@
+# Reset means switching all control groups to inactive
+---
+bool result

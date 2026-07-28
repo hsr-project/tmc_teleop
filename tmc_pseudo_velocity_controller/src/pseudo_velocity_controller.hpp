@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024 TOYOTA MOTOR CORPORATION
+Copyright (c) 2026 TOYOTA MOTOR CORPORATION
 All rights reserved.
 Redistribution and use in source and binary forms, with or without
 modification, are permitted (subject to the limitations in the disclaimer
@@ -47,83 +47,93 @@ DAMAGE.
 namespace tmc_pseudo_velocity_controller {
 
 /// @class PseudoVelocityController
-/// @brief Class that performs pseudo -speed control
+/// @brief A class for pseudo speed control
 class PseudoVelocityController : public rclcpp::Node {
  public:
-  /// constructor
+  /// Constructor
   PseudoVelocityController() : PseudoVelocityController(rclcpp::NodeOptions()) {}
   explicit PseudoVelocityController(const rclcpp::NodeOptions& options);
 
   virtual ~PseudoVelocityController() = default;
 
  private:
-  /// JointVelocity callback
-  /// @param [IN] joint_state joint information
-  /// @param [IN] joint_velocity joint speed command
+  // TODO(Takeshita) 衝突判定の利用
+  // /// Callback for collision detection results of the trajectory
+  // /// @param [in] msg Received message
+  // void FilterResultCallback_(const tmc_manipulation_msgs::Valid& msg) { command_result_ = msg.valid; }
+
+  /// Callback for JointVelocity
+  /// @param [in] joint_state Joint information
+  /// @param [in] joint_velocity Joint velocity command
   void JointVelocityCallback(const sensor_msgs::msg::JointState::ConstSharedPtr& joint_state,
                              const tmc_msgs::msg::JointVelocity::ConstSharedPtr& joint_velocity);
 
-  /// Returns the joint location information required for orbit output
-  /// @param [IN] joint_velocity joint speed command
-  /// @param [IN] use_joint_names joints required for orbital output
-  /// @param [OUT] dst_positions joint position information required for orbital output
-  /// @return Whether you succeeded in acquiring the necessary joint location information
+  /// Returns joint position information required for trajectory output
+  /// @param [in] joint_state Joint information
+  /// @param [in] joint_velocity Joint velocity command
+  /// @param [in] use_joint_names Joint group required for trajectory output
+  /// @param [out] dst_positions Joint position information required for trajectory output
+  /// @return Whether the acquisition of required joint position information was successful
   bool InterpolateJointPositions_(const tmc_msgs::msg::JointVelocity::ConstSharedPtr& joint_velocity,
                                   const std::vector<std::string>& use_joint_names,
                                   std::vector<std::pair<std::string, double>>& dst_positions);
 
-  /// Returns the saturated speed to the speed limit
-  /// @param [IN] joint_name joint name
-  /// @param [in] velocity speed
-  /// @return Sperplied speed
+  /// Returns the velocity saturated by the speed limit
+  /// @param [in] joint_name Joint name
+  /// @param [in] velocity Velocity
+  /// @return Saturated velocity
   double SaturateToVelocityLimit_(const std::string& joint_name, double velocity);
 
-  /// Check the joints to be controlled
-  /// @param [IN] joint_name joint name
-  /// @return If it is a control target, True
+  /// Checks whether the joint is a control target
+  /// @param [in] joint_name Joint name
+  /// @return True if it is a control target
   bool IsControlJoint(const std::string& joint_name) const;
 
-  /// Late time from the final command transmission to the current angle [S]
+  /// Delay time [s] from the final command transmission to the update of the current angle
   double joint_state_update_delay_;
 
-  /// Rail regeneration time [s]
+  /// Trajectory playback time [s]
   double time_from_start_;
 
-  /// publishing period [s]
+  /// Publishing cycle [s]
   std::optional<double> publish_period_;
 
-  /// Group of joint name and maximum speed [RAD/S or M/S]
+  /// Pair of joint name and maximum velocity [rad/s or m/s]
   std::map<std::string, double> max_velocity_;
 
-  /// Group with joint name and maximum joint angle
+  /// Pair of joint name and maximum joint angle
   std::map<std::string, double> joint_limit_upper_;
 
-  /// General name and minimum angle group
+  /// Pair of joint name and minimum joint angle
   std::map<std::string, double> joint_limit_lower_;
 
-  /// Issuance of JointTrajectory
+  /// Publishing of JointTrajectory
   std::vector<tmc_manipulation_util::JointTrajectoryPublisher::Ptr> trajectory_pubs_;
 
-  /// Jointstate subscription
+  /// Subscription to JointState
   message_filters::Subscriber<sensor_msgs::msg::JointState> joint_state_sub_;
 
-  /// JointVelocity subscription
+  /// Subscription to JointVelocity
   message_filters::Subscriber<tmc_msgs::msg::JointVelocity> joint_velocity_sub_;
 
   using ApproximateSyncPolicy =
       message_filters::sync_policies::ApproximateTime<sensor_msgs::msg::JointState, tmc_msgs::msg::JointVelocity>;
   std::shared_ptr<message_filters::Synchronizer<ApproximateSyncPolicy>> syncronizer_;
 
-  /// The previous command reception time
+  // TODO(Takeshita) 衝突判定の利用
+  // /// Subscription to collision detection results of the trajectory
+  // ros::Subscriber command_result_sub_;
+
+  /// Previous command reception time
   rclcpp::Time last_command_published_time_;
 
-  /// A joint angle for updating the position command by local
+  /// Joint angles for locally updating position commands
   sensor_msgs::msg::JointState local_joint_state_;
 
-  /// Current joint angle
+  /// Current joint angles
   sensor_msgs::msg::JointState current_joint_state_;
 
-  /// Track collision judgment result
+  /// Collision detection results of the trajectory
   bool command_result_;
 
   /// Information for updating local_joint_state_

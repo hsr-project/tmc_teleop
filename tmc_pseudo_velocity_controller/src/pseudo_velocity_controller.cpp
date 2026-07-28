@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024 TOYOTA MOTOR CORPORATION
+Copyright (c) 2026 TOYOTA MOTOR CORPORATION
 All rights reserved.
 Redistribution and use in source and binary forms, with or without
 modification, are permitted (subject to the limitations in the disclaimer
@@ -36,11 +36,11 @@ DAMAGE.
 #include <tmc_utils/qos.hpp>
 
 namespace {
-/// Delay time from the default final command to update the current angle [S]
+/// Delay time [s] from the default final command transmission to updating the current angle
 constexpr double kDefaultJointStateUpdateDelayFromLastCommand = 0.5;
-/// Default orbit play time [S]
+/// Default trajectory playback time [s]
 constexpr double kDefaultTimeFromStart = 0.05;
-/// Difference judgment parameter between local joint angle and present angle
+/// Parameter for determining the difference between local joint angles and current angles
 constexpr double kLimitVelocityDuration = 0.5;
 
 bool ExtractPosition(const rclcpp::Logger& logger,
@@ -105,7 +105,7 @@ PseudoVelocityController::PseudoVelocityController(const rclcpp::NodeOptions& op
         std::make_shared<tmc_manipulation_util::JointTrajectoryPublisher>(this, joint_trajectory_controller));
   }
 
-  // Read a group of joint name and maximum speed
+  // Load the pair of joint names and maximum velocities
   const auto max_velocity_joint_names = tmc_utils::GetParameter<std::vector<std::string>>(
       this, "max_velocity_joint_names", {});
   if (max_velocity_joint_names.empty()) {
@@ -127,7 +127,7 @@ PseudoVelocityController::PseudoVelocityController(const rclcpp::NodeOptions& op
     max_velocity_[max_velocity_joint_names.at(i)] = max_velocity.at(i);
   }
 
-  // Read the joint angle limit
+  // Load joint angle limits
   const auto urdf_str = tmc_utils::GetParameter(this, "robot_description", "");
   if (urdf_str.empty()) {
     RCLCPP_FATAL(this->get_logger(), "Failed to load robot_description");
@@ -169,7 +169,7 @@ bool PseudoVelocityController::InterpolateJointPositions_(
     const tmc_msgs::msg::JointVelocity::ConstSharedPtr& joint_velocity,
     const std::vector<std::string>& use_joint_names,
     std::vector<std::pair<std::string, double>>& dst_positions) {
-  // Joint_velocity contains the necessary joints in the controller
+  // Check if the joints required by the controller are included in joint_velocity
   std::vector<std::pair<std::string, double>> name_and_velocities;
   for (auto i = 0; i < joint_velocity->name.size(); ++i) {
     for (const auto& use_joint_name : use_joint_names) {
@@ -180,7 +180,7 @@ bool PseudoVelocityController::InterpolateJointPositions_(
     }
   }
 
-  // If the joint is not a Controller, do nothing
+  // Do nothing if the joint is not targeted by the controller
   if (name_and_velocities.empty()) {
     return false;
   }
@@ -200,8 +200,8 @@ bool PseudoVelocityController::InterpolateJointPositions_(
       return false;
     }
 
-    // There is also a limit to the difference between the angle and the joint angle of the local management.
-    // Calculate the final angle limit with the joint angle limit.
+    // Impose limits on the difference between the current angle and the locally managed joint angle
+    // Align with joint angle limits and calculate the final angle restrictions
     double current_position;
     if (!ExtractPosition(this->get_logger(), current_joint_state_, joint_name, current_position)) {
       return false;
@@ -239,11 +239,11 @@ void PseudoVelocityController::JointVelocityCallback(
     return;
   }
 
-  // Currently acquired angle
+  // Retrieve the current angle
   current_joint_state_ = *joint_state;
 
-  // Currently updated the angle if there is no certain time speed command from the final trajectory command update
-  // If you calculate the command angle for the current joint angle without using the local joint angle, it will be vibrated.
+  // Update the current angle if a certain time has passed since the last trajectory command update = no velocity command received for a certain period
+  // Calculating the command angle directly based on the current joint angle without using local joint angles can lead to oscillations
   if ((stamp - last_command_published_time_).seconds() >= joint_state_update_delay_ || !command_result_) {
     local_joint_state_ = *joint_state;
   } else {
@@ -253,7 +253,7 @@ void PseudoVelocityController::JointVelocityCallback(
     }
   }
 
-  // Confirm that the size of the joint name and the speed are equal and not empty
+  // Ensure that the size of joint names and velocities are equal and not empty
   if (joint_velocity->name.size() != 0 && joint_velocity->name.size() != joint_velocity->velocity.size()) {
     RCLCPP_WARN(this->get_logger(), "Name size [%lu] and velocity size [%lu] does not match.",
                 joint_velocity->name.size(), joint_velocity->velocity.size());

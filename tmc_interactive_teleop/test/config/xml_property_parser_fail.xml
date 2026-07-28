@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+  <fail_element_double >hoge</fail_element_double>
+  <fail_element_int >hogehoge</fail_element_int>
+  <fail_element_int2 >5.0</fail_element_int2>
+  <parent>
+    <child>
+      <child2>
+	<fail_element_double >hoge</fail_element_double>
+	<fail_element_int >hoge</fail_element_int>
+      </child2>
+    </child>
+  </parent>
+
+  <string value="Hoge" >hoge</string>
+  <double value="Hoge" >1.0</double>
+  <double2 fail_attribute_double="Hoge" >1.0</double2>
+  <int value="HogeHoge" >2</int>
+  <int2 fail_attribute_int="hogehoge" >3</int2>
+  <int3 fail_attribute_int="3.0" >3</int3>
+  <parent2>
+    <child>
+      <child2>
+	<double fail_attribute_double="hoge" >3.0</double>
+	<int fail_attribute_int="hoge" >4</int>
+	<int2 fail_attribute_int="2.0" >5</int2>
+      </child2>
+    </child>
+  </parent2>
+
+  <elements_string>
+    <string_array value="hoge1" >one</string_array>
+    <string_array value="hoge2" >two</string_array>
+    <string_array value2="hoge3" >three</string_array>
+  </elements_string>
+  <elements_double>
+    <double_array value="9.0" >6.0</double_array>
+    <double_array>7.0</double_array>
+    <double_array value="10.0" >8.0</double_array>
+  </elements_double>
+  <elements_double2>
+    <fail_double_array value="9.0" >6.0</fail_double_array>
+    <fail_double_array>hoge</fail_double_array>
+    <fail_double_array value="10.0" >8.0</fail_double_array>
+  </elements_double2>
+  <elements_int>
+    <int_array value="12" >9</int_array>
+    <int_array value="13" >10</int_array>
+    <int_array value2="14" >11</int_array>
+  </elements_int>
+  <elements_int2>
+    <fail_int_array value="12" >9</fail_int_array>
+    <fail_int_array value="13" >10</fail_int_array>
+    <fail_int_array value2="14" >11.0</fail_int_array>
+  </elements_int2>
+  <elements_mix>
+    <string_array value="hoge1" >one</string_array>
+    <string_array value="hoge2" >two</string_array>
+    <string_array value="hoge3" >three</string_array>
+    <fail_double_array value="9.0" >6.0</fail_double_array>
+    <fail_double_array value="10.0" >7.0</fail_double_array>
+    <fail_double_array value="hoge" >hogehoge</fail_double_array>
+    <fail_int_array value="6" >9</fail_int_array>
+    <fail_int_array value="7.0" >hoge</fail_int_array>
+    <fail_int_array value="8" >11</fail_int_array>
+  </elements_mix>
+
+  <attributes_string>
+    <string_array value="hoge1" >one</string_array>
+    <string_array value="hoge2" >two</string_array>
+    <string_array value="hoge3" >three</string_array>
+  </attributes_string>
+  <attributes_string2>
+    <string_array value="hoge1" >one</string_array>
+    <string_array value="hoge2" >two</string_array>
+    <string_array value2="hoge3" >three</string_array>
+  </attributes_string2>
+  <attributes_double>
+    <double_array value="9.0" >6.0</double_array>
+    <double_array value="10.0">7.0</double_array>
+    <double_array value="11.0">8.0</double_array>
+  </attributes_double>
+  <attributes_double2>
+    <double_array value="9.0" >6.0</double_array>
+    <double_array>7.0</double_array>
+    <double_array value="10.0" >8.0</double_array>
+  </attributes_double2>
+  <attributes_double3>
+    <double_array value="9.0" >6.0</double_array>
+    <double_array value="hoge">7.0</double_array>
+    <double_array value="11.0">8.0</double_array>
+  </attributes_double3>
+  <attributes_int>
+    <int_array value="12" >9</int_array>
+    <int_array value="13" >10</int_array>
+    <int_array value="14" >11</int_array>
+  </attributes_int>
+  <attributes_int2>
+    <int_array value="12" >9</int_array>
+    <int_array value="13" >10</int_array>
+    <int_array value2="14" >11</int_array>
+  </attributes_int2>
+  <attributes_int3>
+    <int_array value="12" >9</int_array>
+    <int_array value="13" >10</int_array>
+    <int_array value="hoge" >11</int_array>
+  </attributes_int3>
+  <attributes_int4>
+    <int_array value="12" >9</int_array>
+    <int_array value="13.0" >10</int_array>
+    <int_array value="14" >11</int_array>
+  </attributes_int4>
+  <attributes_mix>
+    <string_array value="hoge1" >one</string_array>
+    <string_array value="hoge2" >two</string_array>
+    <string_array value="hoge3" >three</string_array>
+    <double_array value="9.0" >6.0</double_array>
+    <double_array value="10.0" >7.0</double_array>
+    <double_array value="hoge" >8.0</double_array>
+    <int_array value="6" >9</int_array>
+    <int_array value="7.0" >10</int_array>
+    <int_array value="8" >11</int_array>
+  </attributes_mix>
+</root>
+

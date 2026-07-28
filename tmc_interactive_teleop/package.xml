@@ -1,0 +1,29 @@
+<package format="3">
+  <name>tmc_interactive_teleop</name>
+  <version>3.0.0</version>
+  <description>Teleoperation server for controlling a robot based on interactive user feedback.</description>
+
+  <maintainer email="xr-hsr-support@mail.toyota.co.jp">HSR Support</maintainer>
+
+  <license>BSD 3-clause Clear License</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>sensor_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>interactive_markers</depend>
+  <depend>std_msgs</depend>
+  <depend>pluginlib</depend>
+  <depend>rclcpp</depend>
+  <depend>rcl_interfaces</depend>
+  <depend>realtime_tools</depend>
+  <depend>tmc_utils</depend>
+  <depend>tmc_interactive_teleop_msgs</depend>
+
+  <build_depend>boost</build_depend>
+
+  <test_depend>ament_cmake_gtest</test_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

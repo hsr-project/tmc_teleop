@@ -1,18 +1,13 @@
 <package format="3">
   <name>tmc_pseudo_velocity_controller</name>
-  <version>2.0.0</version>
+  <version>3.0.0</version>
   <description>Converting velocity command to position command.</description>
   <maintainer email="xr-hsr-support@mail.toyota.co.jp">HSR Support</maintainer>
 
   <license>BSD 3-clause Clear License</license>
   <url type="website">None</url>
-
-  <author>Keisuke Takeshita</author>
-  <author>Kiyohiro Sogen</author>
-  <author>Satoru Onoda</author>
-  <author>Takafumi Mizuno</author>
   <author>Takashi Ogura</author>
-  <author>Yusuke Ota</author>
+  <author>Kiyohiro Sogen</author>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 

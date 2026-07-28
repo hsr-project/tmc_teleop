@@ -1,0 +1,43 @@
+<library path="interactive_teleop_plugins_test">
+  <class name="tmc_interactive_teleop/MarkerTest1"
+         type="tmc_interactive_teleop::MarkerTest1"
+         base_class_type="tmc_interactive_teleop::AbstractMarker">
+    <description>Test marker1.</description>
+  </class>
+  <class name="tmc_interactive_teleop/MarkerTest2"
+         type="tmc_interactive_teleop::MarkerTest2"
+         base_class_type="tmc_interactive_teleop::AbstractMarker">
+    <description>Test marker2.</description>
+  </class>
+  <class name="tmc_interactive_teleop/MarkerControlTest1"
+         type="tmc_interactive_teleop::MarkerControlTest1"
+         base_class_type="tmc_interactive_teleop::AbstractMarkerControl">
+    <description>Test marker control1.</description>
+  </class>
+  <class name="tmc_interactive_teleop/MarkerControlTest2"
+         type="tmc_interactive_teleop::MarkerControlTest2"
+         base_class_type="tmc_interactive_teleop::AbstractMarkerControl">
+    <description>Test marker control2.</description>
+  </class>
+  <class name="tmc_interactive_teleop/JoystickControlTest1"
+         type="tmc_interactive_teleop::JoystickControlTest1"
+         base_class_type="tmc_interactive_teleop::AbstractJoystickControl">
+    <description>Test joystick control1.</description>
+  </class>
+  <class name="tmc_interactive_teleop/JoystickControlTest2"
+         type="tmc_interactive_teleop::JoystickControlTest2"
+         base_class_type="tmc_interactive_teleop::AbstractJoystickControl">
+    <description>Test joystick control2.</description>
+  </class>
+  <class name="tmc_interactive_teleop/OneTimeControlTest1"
+         type="tmc_interactive_teleop::OneTimeControlTest1"
+         base_class_type="tmc_interactive_teleop::AbstractOneTimeControl">
+    <description>Test one time control1.</description>
+  </class>
+  <class name="tmc_interactive_teleop/OneTimeControlTest2"
+         type="tmc_interactive_teleop::OneTimeControlTest2"
+         base_class_type="tmc_interactive_teleop::AbstractOneTimeControl">
+    <description>Test one time control2.</description>
+  </class>
+</library>
+

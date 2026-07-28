@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+  <string value="attr_hoge" >Hoge</string>
+  <double value="1.0" >2.0</double>
+  <int value="4" >3</int>
+  <parent>
+    <child>
+      <child2>
+	<string value2="attr_hoge2" dummy_value="hoge" >HogeHoge</string>
+	<double value2="3.0" dummy_value="hogehoge" >4.0</double>
+	<int value2="6" dummy_value="hogehogehoge" >5</int>
+      </child2>
+    </child>
+  </parent>
+  <values>
+    <string_array value="1.0" value2="1" >one</string_array>
+    <string_array value="2.0" value2="2" >two</string_array>
+    <string_array value="3.0" value2="3">three</string_array>
+  </values>
+  <values2>
+    <double_array value="hoge1" value2="hoge12" >6.0</double_array>
+    <double_array value="hoge2" value2="hoge22" >7.0</double_array>
+    <double_array value="hoge3" value2="hoge32" >8.0</double_array>
+  </values2>
+  <values3>
+    <int_array value="9" value2="9.0" >9</int_array>
+    <int_array value="10" value2="10.0" >10</int_array>
+    <int_array value="11" value2="11.0" >11</int_array>
+  </values3>
+  <values4>
+    <string_array value="12.0" >four</string_array>
+    <string_array value="13.0" >five</string_array>
+    <string_array value="14.0" >six</string_array>
+    <double_array value="15" >9.0</double_array>
+    <double_array value="16" >10.0</double_array>
+    <double_array value="17" >11.0</double_array>
+    <int_array value="hoge4" >12</int_array>
+    <int_array value="hoge5" >13</int_array>
+    <int_array value="hoge6" >14</int_array>
+  </values4>
+  <parents id="1">
+    <child id="1" value="hoge1">
+      <string value="hoge2">hoge3</string>
+    </child>
+    <child id="2" value="3.0">
+      <double value="4.0">5.0</double>
+    </child>
+    <child id="3" value="6">7</child>
+  </parents>
+  <parents id="2">
+    <child id="1" value="hoge4">
+      <string value="hoge5">hoge6</string>
+    </child>
+    <child id="2" value="8.0">
+      <double value="9.0">10.0</double>
+    </child>
+    <child id="3" value="11">12</child>
+  </parents>
+</root>

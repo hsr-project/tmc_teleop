@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<interactive_teleop>
+  <control_group name="normal_group1">
+    <MarkerControl name="marker_control_test1" type="tmc_interactive_teleop/MarkerControlTest1" >
+      <Marker name="marker_test1" type="tmc_interactive_teleop/MarkerTest1" />
+      <param>hoge1</param>
+      <param>hoge2</param>
+    </MarkerControl>
+    <JoystickControl name="joystick_control_test1" type="tmc_interactive_teleop/JoystickControlTest1" >
+      <param>hoge2</param>
+    </JoystickControl>
+    <OneTimeControl name="one_time_control_test1" type="tmc_interactive_teleop/OneTimeControlTest1" >
+      <param>hoge3</param>
+    </OneTimeControl>
+  </control_group>
+
+  <control_group name="normal_group2">
+    <MarkerControl name="marker_control_test2" type="tmc_interactive_teleop/MarkerControlTest2" >
+      <Marker name="marker_test2" type="tmc_interactive_teleop/MarkerTest2" />
+      <param>hogehoge1</param>
+    </MarkerControl>
+    <JoystickControl name="joystick_control_test2" type="tmc_interactive_teleop/JoystickControlTest2" >
+      <param>hogehoge2</param>
+    </JoystickControl>
+    <OneTimeControl name="one_time_control_test2" type="tmc_interactive_teleop/OneTimeControlTest2" >
+      <param>hogehoge3</param>
+    </OneTimeControl>
+  </control_group>
+
+  <control_group name="normal_group3">
+    <MarkerControl name="marker_control_test1" type="tmc_interactive_teleop/MarkerControlTest1" >
+      <Marker name="marker_test2" type="tmc_interactive_teleop/MarkerTest2" >
+        <param>hogehoge1</param>
+        <param>hogehoge2</param>
+      </Marker>
+      <Menu>
+        <Item>hoge1</Item>
+        <Item>hoge2</Item>
+      </Menu>
+      <param>hogehogehoge1</param>
+    </MarkerControl>
+  </control_group>
+
+  <control_group name="normal_group4">
+    <JoystickControl name="joystick_control_test2" type="tmc_interactive_teleop/JoystickControlTest2" >
+      <param>hogehoge2</param>
+    </JoystickControl>
+  </control_group>
+
+  <control_group name="normal_group5">
+    <MarkerControl name="marker_control_test1" type="tmc_interactive_teleop/MarkerControlTest1" >
+      <Marker name="marker_test1" type="tmc_interactive_teleop/MarkerTest1" />
+      <param>hoge1</param>
+    </MarkerControl>
+    <MarkerControl name="marker_control_test2" type="tmc_interactive_teleop/MarkerControlTest2" >
+      <Marker name="marker_test2" type="tmc_interactive_teleop/MarkerTest2" />
+      <param>hoge2</param>
+    </MarkerControl>
+    <JoystickControl name="joystick_control_test2" type="tmc_interactive_teleop/JoystickControlTest2" >
+      <param>hogehoge2</param>
+    </JoystickControl>
+    <JoystickControl name="joystick_control_test1" type="tmc_interactive_teleop/JoystickControlTest1" >
+      <param>hogehoge1</param>
+    </JoystickControl>
+    <OneTimeControl name="one_time_control_test1" type="tmc_interactive_teleop/OneTimeControlTest1" >
+      <param>hogehogehoge1</param>
+    </OneTimeControl>
+    <OneTimeControl name="one_time_control_test2" type="tmc_interactive_teleop/OneTimeControlTest2" >
+      <param>hogehogehoge2</param>
+    </OneTimeControl>
+  </control_group>
+</interactive_teleop>
