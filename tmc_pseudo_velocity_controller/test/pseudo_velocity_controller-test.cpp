@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024 TOYOTA MOTOR CORPORATION
+Copyright (c) 2026 TOYOTA MOTOR CORPORATION
 All rights reserved.
 Redistribution and use in source and binary forms, with or without
 modification, are permitted (subject to the limitations in the disclaimer
@@ -162,11 +162,11 @@ TEST_F(PseudoVelocityControllerTest, SingleJointCommand) {
   ASSERT_EQ(trajectory.points.size(), 1);
   ASSERT_EQ(trajectory.points[0].positions.size(), 3);
   EXPECT_NEAR(trajectory.points[0].positions[0], 0.1, kEpsilon);
-  // Now angle + instruction speed * time_from_start
+  // Current angle + command velocity * time_from_start
   EXPECT_NEAR(trajectory.points[0].positions[1], 0.2 + 0.1 * 0.05, kEpsilon);
   EXPECT_NEAR(trajectory.points[0].positions[2], 0.3, kEpsilon);
 
-  // Stop sending commands for a while and reset
+  // Stop sending commands for a while to reset
   joint_trajectory_sub_->Reset();
   std::this_thread::sleep_for(std::chrono::milliseconds(300));
   while (!joint_trajectory_sub_->IsSubscribed()) {
@@ -191,7 +191,7 @@ TEST_F(PseudoVelocityControllerTest, ContinuousCommand) {
     if (client_node_->now() < command_change_stamp) {
       PublishCommand({"CARM/SHOULDER_Y"}, {0.1});
     } else {
-      // Continuous command values ​​change the joint status to test not to use the current joint status.
+      // To test not using the current joint state for continuous command values, change the joint state
       PublishCommand({"CARM/SHOULDER_Y"}, {0.1}, 0.3);
     }
     rclcpp::spin_some(server_node_);
@@ -205,7 +205,7 @@ TEST_F(PseudoVelocityControllerTest, ContinuousCommand) {
   ASSERT_EQ(trajectory.points.size(), 1);
   ASSERT_EQ(trajectory.points[0].positions.size(), 3);
   EXPECT_NEAR(trajectory.points[0].positions[0], 0.1, kEpsilon);
-  // The command value of +0.05 seconds that moved 0.5 seconds should appear
+  // Should result in 0.5 seconds of movement + 0.05 seconds of command values
   EXPECT_NEAR(trajectory.points[0].positions[1], 0.2 + 0.1 * 0.55, 0.02);
   EXPECT_NEAR(trajectory.points[0].positions[2], 0.3, kEpsilon);
 }
@@ -218,7 +218,7 @@ TEST_F(PseudoVelocityControllerTest, PublishRate) {
     rclcpp::spin_some(client_node_);
     std::this_thread::sleep_for(std::chrono::milliseconds(1));
   }
-  // Since 250Hz is the upper limit, in 0.5 seconds, it should not fly over 125 topics.
+  // Since the limit is 250Hz, no more than 125 topics should arrive in 0.5 seconds
   EXPECT_LT(joint_trajectory_sub_->GetTrajectories().size(), 125);
 
   const auto trajectory = joint_trajectory_sub_->GetTrajectories().back();
@@ -226,7 +226,7 @@ TEST_F(PseudoVelocityControllerTest, PublishRate) {
   ASSERT_EQ(trajectory.points.size(), 1);
   ASSERT_EQ(trajectory.points[0].positions.size(), 3);
   EXPECT_NEAR(trajectory.points[0].positions[0], 0.1, kEpsilon);
-  // The command value of +0.05 seconds that moved 0.5 seconds should appear
+  // Should result in 0.5 seconds of movement + 0.05 seconds of command values
   EXPECT_NEAR(trajectory.points[0].positions[1], 0.2 + 0.1 * 0.55, 0.02);
   EXPECT_NEAR(trajectory.points[0].positions[2], 0.3, kEpsilon);
 }
@@ -245,7 +245,7 @@ TEST_F(PseudoVelocityControllerTest, TooBigVelocity) {
   }
 
   const auto trajectory = joint_trajectory_sub_->GetTrajectories().front();
-  // The speed limit is 0.2
+  // Speed limit is 0.2
   EXPECT_NEAR(trajectory.points[0].positions[1], 0.2 + 0.2 * 0.05, kEpsilon);
 }
 
@@ -259,7 +259,7 @@ TEST_F(PseudoVelocityControllerTest, JointMaxPosition) {
   }
 
   const auto trajectory = joint_trajectory_sub_->GetTrajectories().back();
-  // The command value is sparse in the position limit
+  // Command values saturate at position limit
   EXPECT_NEAR(trajectory.points[0].positions[0], 0.49, kEpsilon);
 }
 
@@ -273,7 +273,7 @@ TEST_F(PseudoVelocityControllerTest, JointMinPosition) {
   }
 
   const auto trajectory = joint_trajectory_sub_->GetTrajectories().back();
-  // The command value is sparse in the position limit
+  // Command values saturate at position limit
   EXPECT_NEAR(trajectory.points[0].positions[0], 0.0, kEpsilon);
 }
 
@@ -372,7 +372,7 @@ TEST_F(PseudoVelocityControllerTest, InvalidJointName) {
       FAIL();
       return;
     }
-    // Even if an unauthorized joint is mixed, the normal part is issued
+    // Even if invalid joints are mixed in, valid ones are issued
     PublishCommand({"CARM/SHOULDER_Y", "hoge"}, {0.1, 0.1});
     rclcpp::spin_some(server_node_);
     rclcpp::spin_some(client_node_);

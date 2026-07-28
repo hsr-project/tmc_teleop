@@ -1,0 +1,6 @@
+#If control_group_names is empty, all control_group_names' states are returned.
+string[] control_group_names
+---
+ControlGroupStates states
+bool result
+
